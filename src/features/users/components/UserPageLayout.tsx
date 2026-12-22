@@ -1,7 +1,18 @@
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Bell, ChevronDown, CircleHelp, Command } from 'lucide-react'
+import { Bell, ChevronDown, CircleHelp, Command, Moon, Sun } from 'lucide-react'
 
 export function UserPageLayout({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    window.localStorage.getItem('user-management-theme') === 'dark' ? 'dark' : 'light',
+  )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('user-management-theme', theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101826' : '#f4f7fb')
+  }, [theme])
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -13,7 +24,7 @@ export function UserPageLayout({ children }: { children: ReactNode }) {
         <div className="sidebar-bottom"><a className="nav-item" href="#help"><CircleHelp size={17} /> Help centre</a><div className="profile-card"><span className="profile-avatar">KM</span><span><strong>K. Morgan</strong><small>Workspace admin</small></span><MoreDots /></div></div>
       </aside>
       <main className="main-area">
-        <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> <strong>Users</strong></div><div className="topbar-right"><span className="demo-tag">DEMO ENVIRONMENT</span><button className="icon-button" aria-label="Notifications"><Bell size={18} /></button><span className="top-avatar">KM</span></div></header>
+        <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> <strong>Users</strong></div><div className="topbar-right"><span className="demo-tag">DEMO ENVIRONMENT</span><button className="icon-button theme-toggle" type="button" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} aria-pressed={theme === 'dark'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button><button className="icon-button" aria-label="Notifications"><Bell size={18} /></button><span className="top-avatar">KM</span></div></header>
         {children}
       </main>
     </div>
