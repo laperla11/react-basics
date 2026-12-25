@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useEffect } from 'react'
 import { AlertCircle, ArrowDownToLine, Check, RefreshCw, ShieldCheck, UserRoundPlus } from 'lucide-react'
 import { useQueryClient } from '@tanstack/react-query'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { UserPageLayout } from './UserPageLayout'
 import { UserToolbar } from './UserToolbar'
 import { UserList } from './UserList'
@@ -12,6 +14,8 @@ import type { User } from '../types/user.types'
 import type { UserFormValues } from '../schemas/userSchema'
 
 export function UserManagementPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('All')
   const [editingUser, setEditingUser] = useState<User | null>(null)
@@ -24,12 +28,22 @@ export function UserManagementPage() {
   const updateMutation = useUpdateUser()
   const deleteMutation = useDeleteUser()
 
+  useEffect(() => {
+    const state = location.state
+    if (typeof state === 'object' && state !== null && 'userCreated' in state && state.userCreated === true) {
+      const cleanupWarning = 'draftCleanupFailed' in state && state.draftCleanupFailed === true
+      setToast(cleanupWarning ? 'User created, but the saved draft could not be cleared' : 'New user created')
+      window.setTimeout(() => setToast(''), 2800)
+      navigate('/users', { replace: true, state: null })
+    }
+  }, [location.state, navigate])
+
   const filteredUsers = useMemo(() => (usersQuery.data ?? []).filter((user) => {
     const matchesSearch = `${user.name} ${user.email}`.toLowerCase().includes(search.toLowerCase())
     return matchesSearch && (roleFilter === 'All' || user.role === roleFilter)
   }), [usersQuery.data, search, roleFilter])
 
-  const openCreate = () => { setEditingUser(null); setFormError(null); setIsFormOpen(true) }
+  const openCreate = () => navigate('/users/new/profile')
   const openEdit = (user: User) => { setEditingUser(user); setFormError(null); setIsFormOpen(true) }
   const closeForm = () => { setIsFormOpen(false); setEditingUser(null); setFormError(null) }
 

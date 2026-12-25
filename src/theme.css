@@ -13,7 +13,8 @@
 :root[data-theme='dark'] .sidebar,
 :root[data-theme='dark'] .summary-card,
 :root[data-theme='dark'] .panel,
-:root[data-theme='dark'] .modal {
+:root[data-theme='dark'] .modal,
+:root[data-theme='dark'] .wizard-panel {
   background: #172333;
   border-color: var(--line);
 }
@@ -27,7 +28,8 @@
 :root[data-theme='dark'] .search-box,
 :root[data-theme='dark'] .filter-select,
 :root[data-theme='dark'] .field input,
-:root[data-theme='dark'] .field select {
+:root[data-theme='dark'] .field select,
+:root[data-theme='dark'] .wizard-progress-number {
   color: #bfcbdb;
   background: #1c2a3c;
   border-color: #34445a;
@@ -50,6 +52,11 @@
 :root[data-theme='dark'] .breadcrumb,
 :root[data-theme='dark'] .breadcrumb strong,
 :root[data-theme='dark'] .page-heading p,
+:root[data-theme='dark'] .wizard-heading h1,
+:root[data-theme='dark'] .wizard-panel-heading h2,
+:root[data-theme='dark'] .review-section-heading h3,
+:root[data-theme='dark'] .review-details dd,
+:root[data-theme='dark'] .role-option-copy strong,
 :root[data-theme='dark'] .summary-card span,
 :root[data-theme='dark'] .panel-heading p,
 :root[data-theme='dark'] .user-table td,
@@ -59,6 +66,64 @@
 :root[data-theme='dark'] .empty-state p,
 :root[data-theme='dark'] .error-state p {
   color: #a4b1c4;
+}
+
+:root[data-theme='dark'] .wizard-heading p,
+:root[data-theme='dark'] .wizard-back-link,
+:root[data-theme='dark'] .wizard-panel-heading p,
+:root[data-theme='dark'] .review-details dt,
+:root[data-theme='dark'] .role-option-copy small {
+  color: #a4b1c4;
+}
+
+:root[data-theme='dark'] .wizard-progress:before {
+  background: #34445a;
+}
+
+:root[data-theme='dark'] .review-section {
+  border-color: #34445a;
+}
+
+:root[data-theme='dark'] .wizard-progress-number {
+  color: #a4b1c4;
+}
+
+:root[data-theme='dark'] .wizard-progress-item.current {
+  color: #9eb8ff;
+}
+
+:root[data-theme='dark'] .wizard-step-label,
+:root[data-theme='dark'] .review-section-heading a {
+  color: #9eb8ff;
+}
+
+:root[data-theme='dark'] .wizard-progress-item.complete {
+  color: #83cbbb;
+}
+
+:root[data-theme='dark'] .wizard-notice {
+  color: #f0d28b;
+  background: #332c1d;
+  border-color: #5a4b29;
+}
+
+:root[data-theme='dark'] .role-option {
+  background: #1c2a3c;
+  border-color: #34445a;
+}
+
+:root[data-theme='dark'] .role-option:hover,
+:root[data-theme='dark'] .role-option:has(input:checked) {
+  background: #253650;
+  border-color: #5876b7;
+}
+
+:root[data-theme='dark'] .field-legend {
+  color: #c4cfdf;
+}
+
+:root[data-theme='dark'] .review-invitation {
+  color: #f0c77a;
 }
 
 :root[data-theme='dark'] .nav-item {
